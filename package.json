@@ -1,0 +1,12 @@
+{
+  "name": "snowcool-procurement",
+  "version": "1.0.0",
+  "description": "Modern procurement system for Snowcool Company",
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve ."
+  },
+  "dependencies": {
+    "serve": "^14.2.0"
+  }
+}

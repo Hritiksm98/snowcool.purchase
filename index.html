@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snowcool | Modern Procurement System</title>
+    <meta name="description" content="State-of-the-art procurement and item management system for Snowcool Company.">
+    <link rel="stylesheet" href="css/main.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Gradient Glows -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Snowcool<span>.</span></a>
+                <div class="user-profile" id="user-profile-nav" style="display: none;">
+                    <span id="user-role-badge" class="role-badge">Employee</span>
+                    <span id="user-email" class="user-email">emp@snowcool.com</span>
+                    <button class="btn btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Login Section -->
+        <section id="login-section" class="active">
+            <div class="container">
+                <div class="login-wrapper animate-fade-in">
+                    <div class="glass-card login-card">
+                        <div class="login-header">
+                            <h2>Welcome Back</h2>
+                            <p>Sign in to access your Snowcool dashboard</p>
+                        </div>
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="name@snowcool.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" placeholder="••••••••" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                        </form>
+                        <div class="login-footer">
+                            <p>Demo accounts: <br> 
+                                <span>emp@snowcool.com / emp123</span><br>
+                                <span>owner@snowcool.com / owner123</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employee Dashboard -->
+        <section id="employee-dashboard">
+            <div class="container">
+                <div class="dashboard-header animate-fade-in">
+                    <div>
+                        <h1>Employee <span class="highlight">Portal</span></h1>
+                        <p class="subtitle">Request new items and track their status in real-time.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('request-modal')">
+                        <span class="plus-icon">+</span> New Request
+                    </button>
+                </div>
+
+                <div class="stats-grid animate-fade-in">
+                    <div class="glass-card stat-card">
+                        <span class="stat-label">Total Requests</span>
+                        <span class="stat-value" id="emp-total-requests">0</span>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span class="stat-label">Pending</span>
+                        <span class="stat-value text-warning" id="emp-pending-requests">0</span>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span class="stat-label">Approved</span>
+                        <span class="stat-value text-success" id="emp-approved-requests">0</span>
+                    </div>
+                </div>
+
+                <div class="glass-card table-wrapper animate-fade-in">
+                    <div class="table-header-row">
+                        <h3>My Requests</h3>
+                    </div>
+                    <div class="custom-table" id="emp-requests-list">
+                        <div class="table-head">
+                            <div class="col-item">Item Name</div>
+                            <div class="col-qty">Qty</div>
+                            <div class="col-reason">Reason</div>
+                            <div class="col-status">Status</div>
+                        </div>
+                        <div id="emp-table-body">
+                            <!-- Rows injected here -->
+                            <div class="empty-state">No requests found. Start by adding one!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Owner Dashboard -->
+        <section id="owner-dashboard">
+            <div class="container">
+                <div class="dashboard-header animate-fade-in">
+                    <div>
+                        <h1>Owner <span class="highlight">Dashboard</span></h1>
+                        <p class="subtitle">Review and manage employee procurement requests.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid animate-fade-in">
+                    <div class="glass-card stat-card">
+                        <span class="stat-label">Pending Reviews</span>
+                        <span class="stat-count-badge" id="owner-pending-badge">0</span>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span class="stat-label">Approved Total</span>
+                        <span class="stat-value text-success" id="owner-approved-requests">0</span>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span class="stat-label">Rejected Total</span>
+                        <span class="stat-value text-error" id="owner-rejected-requests">0</span>
+                    </div>
+                </div>
+
+                <div class="glass-card table-wrapper animate-fade-in">
+                    <div class="table-header-row">
+                        <h3>Pending Requests</h3>
+                    </div>
+                    <div class="custom-table" id="owner-pending-list">
+                        <div class="table-head">
+                            <div class="col-employee">Employee</div>
+                            <div class="col-item">Item Details</div>
+                            <div class="col-qty">Qty</div>
+                            <div class="col-actions">Actions</div>
+                        </div>
+                        <div id="owner-table-body">
+                            <!-- Rows injected here -->
+                            <div class="empty-state">No pending requests to review.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Request Modal -->
+    <div id="request-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('request-modal')">&times;</button>
+            <div class="modal-header">
+                <h2>New Item Request</h2>
+                <p>Fill in the details for the item you wish to purchase.</p>
+            </div>
+            <form id="request-form">
+                <div class="form-group">
+                    <label for="item-name">Item Name</label>
+                    <input type="text" id="item-name" placeholder="e.g. Mechanical Keyboard" required>
+                </div>
+                <div class="grid-form">
+                    <div class="form-group">
+                        <label for="item-qty">Quantity</label>
+                        <input type="number" id="item-qty" min="1" value="1" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="item-reason">Reason for Purchase</label>
+                    <textarea id="item-reason" placeholder="Explain why this item is needed..." rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
